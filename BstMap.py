@@ -116,15 +116,22 @@ class Node:
     # We do a left-to-right in-order traversal of the tree
     # to get the key-value pairs sorted base on their keys
     def as_list(self, lst):
+<<<<<<< HEAD
         if self.left is None:
             lst.append((self.key, self.value))
         if self.left is not None:
             self.left.as_list(lst)
             lst.append((self.key, self.value))
+=======
+        if self.left is not None:
+            self.left.as_list(lst)
+        lst.append((self.key, self.value))
+>>>>>>> 84de2bb9fb2e572cccb51278dd327752c86f95e4
         if self.right is not None:
             self.right.as_list(lst)
         return lst
 
+<<<<<<< HEAD
     # if self.left is not None:
     #    self.left.as_list(lst)
     # lst += self.key, self.value
@@ -133,6 +140,8 @@ class Node:
     # lst_tpl = [x for x in zip(*[iter(lst)]*2)]
     # return lst_tpl
 
+=======
+>>>>>>> 84de2bb9fb2e572cccb51278dd327752c86f95e4
     # https://www.askpython.com/python/list/python-list-of-tuples
 
 # The BstMap class is rather simple. It basically just takes care
