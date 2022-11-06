@@ -46,15 +46,11 @@ class Node:
         return string
 
     def count(self):
-        def qw(self):
-            nonlocal count
-            if self.left is not None:
-                qw(self.left)
-            count += 1
-            if self.right is not None:
-                qw(self.right)
-        count = 0
-        qw(self)
+        count = 1
+        if self.left is not None:
+            count += self.left.count()
+        if self.right is not None:
+            count += self.right.count()
         return count
 
     def get(self, key):
@@ -99,50 +95,17 @@ class Node:
             count += self.left.count_leafs()
         return count
 
-        # def qw(self):
-        #    nonlocal count
-        #    if self.left is None and self.right is None:
-        #        count += 1
-        #    if self.left is not None:
-        #        qw(self.left)
-        #    if self.right is not None:
-        #        qw(self.right)
-        # count = 0
-        # qw(self)
-        # return count
-
     # https://stackoverflow.com/questions/33326725/python-recursion-find-number-of-leaves-of-binary-tree
 
     # We do a left-to-right in-order traversal of the tree
     # to get the key-value pairs sorted base on their keys
     def as_list(self, lst):
-<<<<<<< HEAD
-        if self.left is None:
-            lst.append((self.key, self.value))
-        if self.left is not None:
-            self.left.as_list(lst)
-            lst.append((self.key, self.value))
-=======
         if self.left is not None:
             self.left.as_list(lst)
         lst.append((self.key, self.value))
->>>>>>> 84de2bb9fb2e572cccb51278dd327752c86f95e4
         if self.right is not None:
             self.right.as_list(lst)
         return lst
-
-<<<<<<< HEAD
-    # if self.left is not None:
-    #    self.left.as_list(lst)
-    # lst += self.key, self.value
-    # if self.right is not None:
-    #    self.right.as_list(lst)
-    # lst_tpl = [x for x in zip(*[iter(lst)]*2)]
-    # return lst_tpl
-
-=======
->>>>>>> 84de2bb9fb2e572cccb51278dd327752c86f95e4
-    # https://www.askpython.com/python/list/python-list-of-tuples
 
 # The BstMap class is rather simple. It basically just takes care
 # of the case when the map is empty. All other cases are delegated

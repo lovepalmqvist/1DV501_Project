@@ -1,6 +1,5 @@
 from dataclasses import dataclass
 from typing import List
-import copy
 
 
 @dataclass
@@ -14,17 +13,20 @@ class HashSet:
 
     # Computes hash value for a word (a string)
     def get_hash(self, word):
-        add = 0
+        add = []
+        counter = 1
+        add2 = 0
         for i in word:
-            add += ord(i)
-        return add % len(self.buckets)
+            add.append(ord(i))
+        for j in add:
+            add2 += counter * j
+            counter += 1
+        return add2 % len(self.buckets)
 
     # Doubles size of bucket list
     def rehash(self):
         self.size = 0
-        old_buckets = copy.deepcopy(self.buckets)
-        for i in self.buckets:
-            i.clear()
+        old_buckets = self.buckets
         self.buckets = [[] for i in range(len(self.buckets) * 2)]
         for i in old_buckets:
             for j in i:

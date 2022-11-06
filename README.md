@@ -1,15 +1,10 @@
-
-
 ************************
 
 # Mini-project report 
-Members: Sohil Moghimi, Love Palmqvist
-
-Program: Mjukvara teknik
-
-Course: 1DV501 or 1DT901 
-
-Date of submission: 2022-11-XX
+Members: Sohil Moghimi och Love Palmqvist
+Program: Mjukvaruteknik
+Course: 1DV501 
+Date of submission: 2022-11-06
 
 
 
@@ -18,9 +13,9 @@ Part 1 består av 2 program ``Unique_words.py`` och ``Top_ten_words.py``
 
 
 
-- ``Swedish_news_2020``: inehåller 15279987 ord
+- ``Swedish_news_2020``: inehåller 15095078 ord
 
-- ``life_of_brian``: inehåller 14181 ord
+- ``life_of_brian``: inehåller 13372 ord
 
 
  I programmet nedan har vi skrivit ut ``Top_ten_words.py``
@@ -99,7 +94,7 @@ with open(input_file, 'r', encoding='utf-8') as file:
 
 print("Number of unique words is:", len(lst))
 
-Swe_news_2020 = Number of unique words is: 406786
+Swe_news_2020 = Number of unique words is: 406775
 life_of_brian = Number of unique words is: 2033
 ````
 
@@ -116,12 +111,12 @@ Den fortsätter göra så tills det tar slut på buckets. När de är slut på b
 
 Funktionen ``add`` funkar på så sätt att den hämtar ett namn som ``word`` och kollar om ordet finns i någon bucket genom att skicka den till en funktion som heter
  ``contains`` när ordet är i contains så kollar den hash värdet på ordet genom att den skickas till 
- ``get_hash`` där delas varje bokstav och så adderas deras hash värde. Sedan så tar man modulus antal buckets och får en specifik bucket sen kollar den om ordet finns i den bucket. Om den finns i bucket så returnas den 
+ ``get_hash`` där varje bokstavs ASCII-värde räknas ut och multipliceras med sin plats i ordet. Sedan adderas alla bokstäver i ordets värde för att skapa att specifikt värde för varje ord. Sedan så tar man modulus antal buckets och får en specifik bucket sen kollar den om ordet finns i den bucket. Om den finns i bucket så returnas den 
  ``True`` annars returnar den ``False``. Om den kommer tillbaka true så skipar den resten av funktionen och kollar om alla buckets är fulla. Om den kommer tillbaka false så räknar han hash värdet igen och sätter in namnet i den bucket som är ägnat till det värdet.
 
- ``Rehash`` funktionen används bara när bucketsen är fulla. Då gör den en kopia av de gamla bucketsen och tar bort alla namn. Eftersom att det inte finns fler platser för namn så dubblas nu antal buckets som fanns i den förra. Sen lägger den till alla namn från den kopierade listan till den nya listan. Om man hade 8 buckets innan så har man nu 16 buckets vara av 8 av de är upptagna.
+ ``Rehash`` funktionen används bara då det finns lika många ord som buckets i hashsetet. 'old_buckets' sätts som lika med våra buckets. Eftersom att det i teorin inte finns fler platser för namn så dubblas nu antal buckets som fanns i den förra. Därefter läggs varje läggs alla ord till i det nya fördubblade hashsetet genom att använda add-funktionen för varje variabel från 'old_buckets' Om man hade 8 buckets innan så har man nu 16 buckets osv.
 
- Om man kollar på outputen från ``Hash_main.py`` så kan man se att allt stämmer sammm förutom zero bucket ratio och detta beror på att de har sorterat namnen anorlunda än vad vi har
+ Om man kollar på outputen från ``Hash_main.py`` så kan man se att allt stämmer överns med vår output.
 ```python
 def add(self, word):
     if self.contains(word):
@@ -141,18 +136,21 @@ def add(self, word):
 
 
   def get_hash(self, word):
-        add = 0
+        add = []
+        counter = 1
+        add2 = 0
         for i in word:
-            add += ord(i)
-        return add % len(self.buckets)
+            add.append(ord(i))
+        for j in add:
+            add2 += counter * j
+            counter += 1
+        return add2 % len(self.buckets)
 
 
 
 def rehash(self):
         self.size = 0
-        old_buckets = copy.deepcopy(self.buckets)
-        for i in self.buckets:
-            i.clear()
+        old_buckets = self.buckets
         self.buckets = [[] for i in range(len(self.buckets) * 2)]
         for i in old_buckets:
             for j in i:
@@ -162,25 +160,42 @@ def rehash(self):
 
 
 ## BstMap
-Bst map är ett program som tar namn med ett värde och skapar ett träd där de mindre värdet går till vänster och det högre värdet går till höger tills det blir ett fullt träd.
+Bst map är ett program som tar namn med ett värde och skapar ett träd där de mindre värdet går till vänster och det högre värdet går till höger hela tiden. Nedan presenteras vår put, samt max_depth funktion. Vår put-funktion är utformad som så att den inledningvis kontrollerar huruvida key-värdet redan finns i trädet, om det är fallet så byts den nodens värde ut mot det nya värdet som anges. Denna används i båda part 2 där åldern för vissa personer ska ändras, samt i part 3 där den används för att öka förekommandet av en specifikt ord men hjälp av kod i en main-funktion.
+I övrigt så kontrolleras det i koden om den angivna värdet är större eller mindre än rooten på trädet, och går till vänster eller höger beroende på resultatet. Om ett barn inte skulle finnas så skapas en ny nod och det ingående värdet placeras där, annars så används rekursion då funktionen kallar sig själv igen, fast med vänster eller högernoden som input.
+
+max_depth funktionen tar redan på hur djupt Bst-trädet är, dvs hur många steg ner den lägsta noden befinner sig. Funktionen fungerar på så vis att den kontrollerar huruvida vänsterbarnet samt högerbarnet är tomma eller inte. Om de inte är tomma kallar funktionen sig rekursivt med self.right respektive self.left. På detta sätt räknas egentligen det största djupet för höger samt vänster ut. Då man tillslut kommer till botten av trädet så tas det maximala värdet utav dessa två värden + 1, och returneras för att ange hur djupt trädet går.
 
 
 ```python
 def put(self, key, value):
-        if self.root is None:           
-            self.root = Node(key, value, None, None)
+    new = Node(key, value)
+    if self.key == key:
+        self.value = value
+    elif self.key > key:
+        if self.left is None:
+            self.left = new
         else:
-            self.root.put(key, value)
+            self.left.put(key, value)
+    else:
+        if self.right is None:
+            self.right = new
+        else:
+            self.right.put(key, value)
 
 ````
 
 
 ````python
 def max_depth(self):
-        if self.root is None:
-            return 0
-        else:
-            return self.root.max_depth()
+    if self.left is not None:
+        left_depth = self.left.max_depth()
+    else:
+        left_depth = 0
+    if self.right is not None:
+        right_depth = self.right.max_depth()
+    else:
+        right_depth = 0
+    return max(left_depth, right_depth) + 1
 ````  
 
 
@@ -261,42 +276,42 @@ print("zero bucket ratio:", round(zero_buckets_ratio, 2))
 
 | Swe_news.txt || 
 |:------------- |:----------:
-| Antal unika ord :        | 406786     |
+| Antal unika ord :        | 406775     |
 
 
-## Outsputs Swenews
+## Output Swenews
 
 
 | Countwords_hashset.py || 
 |:------------- |:----------:
-| Bucket list size:| 524288     |
-| Max bucket:| 651     |
-| Zero bucket ratio:| 0.99     |
+| Bucket list size: | 524288    |
+| Max bucket:       | 171       |
+| Zero bucket ratio:| 0.94      |
 
 
 
 | Mostusedwords_bstmap.py || 
 |:------------- |:----------:
 | Number of tree nodes:| 406775     |
-| Max depth:| 121     |
-| Count leafs:| 134199     |
+| Max depth:           | 121        |
+| Count leafs:         | 134199     |
 
 
-## Outsputs Brian
+## Output Brian
 
 | Countwords_hashset.py || 
 |:------------- |:----------:
-| Bucket list size:| 2048     |
-| Max bucket:| 16     |
-| Zero bucket ratio: :| 0.71     |
+| Bucket list size:   | 2048     |
+| Max bucket:         | 9        |
+| Zero bucket ratio: :| 0.52     |
 
 
 
 | Mostusedwords_bstmap.py || 
 |:------------- |:----------:
 | Number of tree nodes:| 2033    |
-| Max depth:| 27     |
-| Count leafs:| 656     |
+| Max depth:           | 27      |
+| Count leafs:         | 656     |
 
 
 
@@ -313,15 +328,16 @@ Samma med Max depth och leaf count. Om det fanns mindre leafs så behövde man i
 ### Technical issues 
 Det tekniskt svåra va var att få ihop part 2 och 3 och hur man skulle gå vidare. Vi fastnade alltid på en plats och så tog det lång tid innan man kom igång igen. Bst på part 2 va krångligt för man förstod inte så mycket och de kändes som att man började om på noll och det tog lång tid att förstå innan man kunde komma igång och programera. Part 3 var också svår fast på ett annat sätt. Det var jobbigt att veta vad du skulle göra eftersom att du hade ingen mall att gå på. Men du förstod vad du skulle göra från efarenhter från part 2. De andra som var svårt va att när man skulle testa swe news så tog de lång tid och det var svårt att få ner tiden till en rimlig tid.
 
-Vi har lärt oss att det finns jätte många sätt att komma fram till det svaret vi vill ha. Vi hade haft mer tid att tänka på vad det bästa sättet att gå till väga är.
+Vi har lärt oss att det finns jättemånga sätt att komma fram till det svaret vi vill ha. Vi hade haft mer tid att tänka på vad det bästa sättet att gå till väga är.
 
+
+### Project issues
 Vi delade upp varje part i två så vi försökte göra var sitt program. Sen hjälps vi åt om man fastnar eller inte förstår. Sedan förklarar vi för varandra hur vi tänkte och hur programmet funkar. Även om vi delade upp jobbet så blev de att någon hamnade efter då fick de kompensera genom att kanske skriva lite i raporten eller göra någon annan uppgift. Sättet vi kommunicerade var email och snapchat. Vi brukade skicka programmen till varandra på mail innan vi fixade gitlab. Om någon inte förstod någonting eller ville ha något förklarat så skrev vi vanligtvis på snapchat till varandra. Det var dock lite svårt för man kan inte förklara sig på samma sätt på mobilen som i verkligheten. Det var svårt eftersom att en av oss bor inte i Kalmar så vi fick göra så mycket distans arbete som vi kunde.
 Love gjorde det mesta i programering medans jag gjorde det mesta i rapporten. Eftersom jag hade svårt att förstå och hamnade efter lite. Jag skulle säga att Love var Main contibutor och jag var Co-contributors
-### Project issues
- Vi la ner ungefär 25-30 timmar i veckan på projectet där tiden att köra programmet tog upp ganska mycket.
 
- Vi hade nog varit mer social o försökt hänga med i vad som händer. Vi har lärt oss att jobba i grupp och det kommer med att förstå vad hur den andra kamraten tänker. vi har även  lärt oss hur man gör en binärt sökträd och hur man använder Hashing. Desutom har vi även lärt oss hur man skriver ett dokument i python och hur man får fram tabeller och får allt o se snyggt ut.
+Jag(Love), var i denna uppgiften inledningsvis ansvarig för Hashseteti part 2. Det var något trögstartat men efter stor hjälp av lecture 10 slidesen samt bollat men andra klasskamrater så kom jag igång. Jag skulle säga att efter rehash-funktionen så lossnade det rejält, inte bara i själva programmerandet utan även i förståelsen över hur HashSetet faktiskt fungerar.
+När jag väl var klar med detta så kollade jag med Sohil även han hade det tufft men sig del, BstMapen. Jag satte mig och kikade på den också, och denna var betydligt svårare en HashSetet kändes det som. Efter ett par lektionen av diskuterande med såväl Sohil, som andra klasskamrater samt lärare så kom vi igång med även denna del men till skillnad fråm Hashsetet så lossnade det inte riktigt på en gång här. Men efter ytterligare någon produktiv lektion och lite latenight-grind hemma så lyckades vi i alla fall ha skrivit alla funktioner i uppgiften som fungerade för part 2. Part 3 bestod sedan i stor utsträckning av att fixa till existerande funktioner, försöka få det att bli mer effektivt så att inte swenews tog en evighet, något som vi till slut lyckades med! Jag finner mig fortfarande sitta och funderar på alternativa lösningar till funktioner jag inte riktigt är nöjd med, men som en av lärarna sa, 'om det fungerar så kanske man inte ska ändra på det såhär nära deadline'.
 
+Vi la ner ungefär 25-30 timmar i veckan på projectet där tiden att köra programmet tog upp ganska mycket.
 
-
-
+Vi hade nog varit mer social och försökt hänga med i vad som händer. Vi har lärt oss att jobba i grupp och det kommer med att förstå vad hur den andra kamraten tänker. Vi har även  lärt oss hur man gör en binärt sökträd och hur man använder Hashing. Desutom har vi även lärt oss hur man skriver ett dokument i python och hur man får fram tabeller och får allt o se snyggt ut.
