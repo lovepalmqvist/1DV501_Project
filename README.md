@@ -1,13 +1,13 @@
 ************************
 
 # Mini-project report 
-Members: Sohil Moghimi, Love Palmqvist
+Members: Sohil Moghimi och Love Palmqvist
 
-Program: Mjukvara teknik
+Program: Mjukvaruteknik
 
-Course: 1DV501 or 1DT901 
+Course: 1DV501 
 
-Date of submission: 2022-11-XX
+Date of submission: 2022-11-06
 
 
 
@@ -279,7 +279,7 @@ print("zero bucket ratio:", round(zero_buckets_ratio, 2))
 | Antal unika ord :        | 406775     |
 
 
-## Outsputs Swenews
+## Output Swenews
 
 
 | Countwords_hashset.py || 
@@ -297,7 +297,7 @@ print("zero bucket ratio:", round(zero_buckets_ratio, 2))
 | Count leafs:         | 134199     |
 
 
-## Outsputs Brian
+## Output Brian
 
 | Countwords_hashset.py || 
 |:------------- |:----------:
