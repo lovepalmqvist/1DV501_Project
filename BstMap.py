@@ -95,18 +95,6 @@ class Node:
             count += self.left.count_leafs()
         return count
 
-        # def qw(self):
-        #    nonlocal count
-        #    if self.left is None and self.right is None:
-        #        count += 1
-        #    if self.left is not None:
-        #        qw(self.left)
-        #    if self.right is not None:
-        #        qw(self.right)
-        # count = 0
-        # qw(self)
-        # return count
-
     # https://stackoverflow.com/questions/33326725/python-recursion-find-number-of-leaves-of-binary-tree
 
     # We do a left-to-right in-order traversal of the tree
@@ -118,8 +106,6 @@ class Node:
         if self.right is not None:
             self.right.as_list(lst)
         return lst
-
-    # https://www.askpython.com/python/list/python-list-of-tuples
 
 # The BstMap class is rather simple. It basically just takes care
 # of the case when the map is empty. All other cases are delegated

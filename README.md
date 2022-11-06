@@ -2,11 +2,8 @@
 
 # Mini-project report 
 Members: Sohil Moghimi och Love Palmqvist
-
 Program: Mjukvaruteknik
-
 Course: 1DV501 
-
 Date of submission: 2022-11-06
 
 
@@ -328,12 +325,16 @@ Samma med Max depth och leaf count. Om det fanns mindre leafs så behövde man i
 ### Technical issues 
 Det tekniskt svåra va var att få ihop part 2 och 3 och hur man skulle gå vidare. Vi fastnade alltid på en plats och så tog det lång tid innan man kom igång igen. Bst på part 2 va krångligt för man förstod inte så mycket och de kändes som att man började om på noll och det tog lång tid att förstå innan man kunde komma igång och programera. Part 3 var också svår fast på ett annat sätt. Det var jobbigt att veta vad du skulle göra eftersom att du hade ingen mall att gå på. Men du förstod vad du skulle göra från efarenhter från part 2. De andra som var svårt va att när man skulle testa swe news så tog de lång tid och det var svårt att få ner tiden till en rimlig tid.
 
-Vi har lärt oss att det finns jätte många sätt att komma fram till det svaret vi vill ha. Vi hade haft mer tid att tänka på vad det bästa sättet att gå till väga är.
+Vi har lärt oss att det finns jättemånga sätt att komma fram till det svaret vi vill ha. Vi hade haft mer tid att tänka på vad det bästa sättet att gå till väga är.
 
+
+### Project issues
 Vi delade upp varje part i två så vi försökte göra var sitt program. Sen hjälps vi åt om man fastnar eller inte förstår. Sedan förklarar vi för varandra hur vi tänkte och hur programmet funkar. Även om vi delade upp jobbet så blev de att någon hamnade efter då fick de kompensera genom att kanske skriva lite i raporten eller göra någon annan uppgift. Sättet vi kommunicerade var email och snapchat. Vi brukade skicka programmen till varandra på mail innan vi fixade gitlab. Om någon inte förstod någonting eller ville ha något förklarat så skrev vi vanligtvis på snapchat till varandra. Det var dock lite svårt för man kan inte förklara sig på samma sätt på mobilen som i verkligheten. Det var svårt eftersom att en av oss bor inte i Kalmar så vi fick göra så mycket distans arbete som vi kunde.
 Love gjorde det mesta i programering medans jag gjorde det mesta i rapporten. Eftersom jag hade svårt att förstå och hamnade efter lite. Jag skulle säga att Love var Main contibutor och jag var Co-contributors
-### Project issues
- Vi la ner ungefär 25-30 timmar i veckan på projectet där tiden att köra programmet tog upp ganska mycket.
 
- Vi hade nog varit mer social o försökt hänga med i vad som händer. Vi har lärt oss att jobba i grupp och det kommer med att förstå vad hur den andra kamraten tänker. vi har även  lärt oss hur man gör en binärt sökträd och hur man använder Hashing. Desutom har vi även lärt oss hur man skriver ett dokument i python och hur man får fram tabeller och får allt o se snyggt ut.
+Jag(Love), var i denna uppgiften inledningsvis ansvarig för Hashseteti part 2. Det var något trögstartat men efter stor hjälp av lecture 10 slidesen samt bollat men andra klasskamrater så kom jag igång. Jag skulle säga att efter rehash-funktionen så lossnade det rejält, inte bara i själva programmerandet utan även i förståelsen över hur HashSetet faktiskt fungerar.
+När jag väl var klar med detta så kollade jag med Sohil även han hade det tufft men sig del, BstMapen. Jag satte mig och kikade på den också, och denna var betydligt svårare en HashSetet kändes det som. Efter ett par lektionen av diskuterande med såväl Sohil, som andra klasskamrater samt lärare så kom vi igång med även denna del men till skillnad fråm Hashsetet så lossnade det inte riktigt på en gång här. Men efter ytterligare någon produktiv lektion och lite latenight-grind hemma så lyckades vi i alla fall ha skrivit alla funktioner i uppgiften som fungerade för part 2. Part 3 bestod sedan i stor utsträckning av att fixa till existerande funktioner, försöka få det att bli mer effektivt så att inte swenews tog en evighet, något som vi till slut lyckades med! Jag finner mig fortfarande sitta och funderar på alternativa lösningar till funktioner jag inte riktigt är nöjd med, men som en av lärarna sa, 'om det fungerar så kanske man inte ska ändra på det såhär nära deadline'.
 
+Vi la ner ungefär 25-30 timmar i veckan på projectet där tiden att köra programmet tog upp ganska mycket.
+
+Vi hade nog varit mer social och försökt hänga med i vad som händer. Vi har lärt oss att jobba i grupp och det kommer med att förstå vad hur den andra kamraten tänker. Vi har även  lärt oss hur man gör en binärt sökträd och hur man använder Hashing. Desutom har vi även lärt oss hur man skriver ett dokument i python och hur man får fram tabeller och får allt o se snyggt ut.
