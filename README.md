@@ -2,8 +2,11 @@
 
 # Mini-project report 
 Members: Sohil Moghimi och Love Palmqvist
+
 Program: Mjukvaruteknik
-Course: 1DV501 
+
+Course: 1DV501
+
 Date of submission: 2022-11-06
 
 
