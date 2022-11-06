@@ -18,11 +18,6 @@ with open(input_file, 'r', encoding='utf-8') as file:
             value = 1
         map.put(key, value)
 
-        # if map.get(key) is not None:
-        #    map.put(key, map.get(key) + 1)
-        # else:
-        #    map.put(key, 1)
-
 print("Number of tree nodes:", map.size())
 print("Max depth:", map.max_depth())
 print("Count leafs:", map.count_leafs())
