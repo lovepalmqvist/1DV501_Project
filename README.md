@@ -160,7 +160,10 @@ def rehash(self):
 
 
 ## BstMap
-Bst map är ett program som tar namn med ett värde och skapar ett träd där de mindre värdet går till vänster och det högre värdet går till höger hela tiden.
+Bst map är ett program som tar namn med ett värde och skapar ett träd där de mindre värdet går till vänster och det högre värdet går till höger hela tiden. Nedan presenteras vår put, samt max_depth funktion. Vår put-funktion är utformad som så att den inledningvis kontrollerar huruvida key-värdet redan finns i trädet, om det är fallet så byts den nodens värde ut mot det nya värdet som anges. Denna används i båda part 2 där åldern för vissa personer ska ändras, samt i part 3 där den används för att öka förekommandet av en specifikt ord men hjälp av kod i en main-funktion.
+I övrigt så kontrolleras det i koden om den angivna värdet är större eller mindre än rooten på trädet, och går till vänster eller höger beroende på resultatet. Om ett barn inte skulle finnas så skapas en ny nod och det ingående värdet placeras där, annars så används rekursion då funktionen kallar sig själv igen, fast med vänster eller högernoden som input.
+
+max_depth funktionen tar redan på hur djupt Bst-trädet är, dvs hur många steg ner den lägsta noden befinner sig. Funktionen fungerar på så vis att den kontrollerar huruvida vänsterbarnet samt högerbarnet är tomma eller inte. Om de inte är tomma kallar funktionen sig rekursivt med self.right respektive self.left. På detta sätt räknas egentligen det största djupet för höger samt vänster ut. Då man tillslut kommer till botten av trädet så tas det maximala värdet utav dessa två värden + 1, och returneras för att ange hur djupt trädet går.
 
 
 ```python
