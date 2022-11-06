@@ -46,15 +46,11 @@ class Node:
         return string
 
     def count(self):
-        def qw(self):
-            nonlocal count
-            if self.left is not None:
-                qw(self.left)
-            count += 1
-            if self.right is not None:
-                qw(self.right)
-        count = 0
-        qw(self)
+        count = 1
+        if self.left is not None:
+            count += self.left.count()
+        if self.right is not None:
+            count += self.right.count()
         return count
 
     def get(self, key):
